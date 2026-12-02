@@ -1,6 +1,7 @@
 # KitBot Tank Drive
 
-WPILib command-based Java code for a Kit of Parts tank drivetrain:
+WPILib **2022** command-based Java code for a Kit of Parts tank drivetrain
+(GradleRIO 2022.4.1, Java 11, WPILib VS Code 2022):
 
 - 3 wheels and 2 motors per side (4 motors total)
 - PWM motor controllers plugged into the roboRIO
@@ -11,28 +12,33 @@ WPILib command-based Java code for a Kit of Parts tank drivetrain:
 
 ```
 src/main/java/frc/robot/
-├── Main.java                    Entry point (don't edit)
-├── Robot.java                   Runs the command scheduler
-├── Constants.java               All tunable numbers, one class per category
-├── RobotContainer.java          Creates subsystems, controller bindings, auto chooser
+├── Main.java                      Entry point (don't edit)
+├── Robot.java                     Runs the command scheduler
+├── Constants.java                 All tunable numbers, one class per category
+├── RobotContainer.java            Creates subsystems, controller bindings, auto chooser
 ├── subsystems/
 │   └── drive/
-│       └── DriveSubsystem.java  Tank drivetrain (2 motors per side)
+│       └── DriveSubsystem.java    Tank drivetrain (MotorControllerGroup per side)
 └── commands/
-    └── Autos.java               Autonomous routines
+    ├── drive/
+    │   ├── ArcadeDrive.java       Default teleop drive command
+    │   └── DriveForTime.java      Drive straight for N seconds
+    └── auto/
+        └── DriveForwardAuto.java  Autonomous routine
 ```
 
-New mechanisms get their own package under `subsystems/` (for example
-`subsystems/intake/IntakeSubsystem.java`) and their own constants class in `Constants.java`.
+New mechanisms get their own package under `subsystems/` and `commands/` (for example
+`subsystems/intake/IntakeSubsystem.java` and `commands/intake/RunIntake.java`) and their own
+constants class in `Constants.java`.
 
 ## Wiring (change in `Constants.DriveConstants`)
 
 | Motor         | PWM port |
 |---------------|----------|
-| Left leader   | 0        |
-| Left follower | 1        |
-| Right leader  | 2        |
-| Right follower| 3        |
+| Left motor 1  | 0        |
+| Left motor 2  | 1        |
+| Right motor 1 | 2        |
+| Right motor 2 | 3        |
 
 The code uses `PWMSparkMax`. If your controllers are a different type, swap the class in
 `DriveSubsystem.java` for `Spark`, `VictorSP`, `PWMVictorSPX`, `PWMTalonSRX`, or `Talon`.
@@ -55,5 +61,9 @@ Pick from **Auto Chooser** on the dashboard:
 
 ## Building and deploying
 
-Open the folder in WPILib VS Code, set your team number with
-*WPILib: Set Team Number*, then *WPILib: Deploy Robot Code*.
+Open the folder in **WPILib VS Code 2022**, set your team number with
+*WPILib: Set Team Number*, then *WPILib: Deploy Robot Code*. The roboRIO needs the 2022 image
+and the driver station needs the 2022 FRC Game Tools.
+
+`settings.gradle` adds WPILib's `ex-gradle` Maven mirror because GradleRIO 2022 depends on a
+library that was only published on JCenter, which has since shut down.

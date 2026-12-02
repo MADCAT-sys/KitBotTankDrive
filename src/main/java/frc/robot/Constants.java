@@ -29,10 +29,10 @@ public final class Constants {
    */
   public static final class DriveConstants {
     // roboRIO PWM ports. Change these to match how your robot is wired.
-    public static final int kLeftLeaderPort = 0;
-    public static final int kLeftFollowerPort = 1;
-    public static final int kRightLeaderPort = 2;
-    public static final int kRightFollowerPort = 3;
+    public static final int kLeftMotor1Port = 0;
+    public static final int kLeftMotor2Port = 1;
+    public static final int kRightMotor1Port = 2;
+    public static final int kRightMotor2Port = 3;
 
     // One side has to be inverted so that "forward" drives both sides forward.
     public static final boolean kLeftInverted = false;

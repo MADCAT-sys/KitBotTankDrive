@@ -4,7 +4,13 @@ pluginManagement {
     repositories {
         mavenLocal()
         gradlePluginPortal()
-        String frcYear = '2025'
+        // GradleRIO 2022 needs grgit 3.0.0, which was only on JCenter (now shut down).
+        // WPILib still mirrors it here, so 2022 projects keep building.
+        maven {
+            name 'wpilibGradleMirror'
+            url 'https://frcmaven.wpi.edu/artifactory/ex-gradle'
+        }
+        String frcYear = '2022'
         File frcHome
         if (OperatingSystem.current().isWindows()) {
             String publicFolder = System.getenv('PUBLIC')
@@ -20,11 +26,9 @@ pluginManagement {
         }
         def frcHomeMaven = new File(frcHome, 'maven')
         maven {
-            name = 'frcHome'
-            url = frcHomeMaven
+            name 'frcHome'
+            url frcHomeMaven
         }
     }
 }
 
-Properties props = System.getProperties();
-props.setProperty("org.gradle.internal.native.headers.unresolved.dependencies.ignore", "true");
