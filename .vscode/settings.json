@@ -26,6 +26,7 @@
     },
   ],
   "java.test.defaultConfig": "WPIlibUnitTests",
+  "java.import.gradle.annotationProcessing.enabled": false,
   "java.completion.favoriteStaticMembers": [
     "org.junit.Assert.*",
     "org.junit.Assume.*",
@@ -35,7 +36,8 @@
     "org.junit.jupiter.api.DynamicTest.*",
     "org.mockito.Mockito.*",
     "org.mockito.ArgumentMatchers.*",
-    "org.mockito.Answers.*"
+    "org.mockito.Answers.*",
+    "edu.wpi.first.units.Units.*"
   ],
   "java.completion.filteredTypes": [
     "java.awt.*",
@@ -51,5 +53,8 @@
     "javax.swing.*",
     "javax.management.*",
     "javax.smartcardio.*",
+    "edu.wpi.first.math.proto.*",
+    "edu.wpi.first.math.**.proto.*",
+    "edu.wpi.first.math.**.struct.*",
   ]
 }
