@@ -1,6 +1,6 @@
 # KitBot Tank Drive
 
-WPILib **2025** Java code (TimedRobot, single `Robot.java`) for a Kit of Parts tank drivetrain,
+WPILib **2026** Java code (TimedRobot, single `Robot.java`) for a Kit of Parts tank drivetrain,
 driven with **arcade controls**:
 
 - 3 wheels and 2 motors per side (4 motors total)
@@ -16,8 +16,8 @@ src/main/java/frc/robot/
 └── Robot.java   Motors, drivetrain, controller, auto chooser, teleop driving
 vendordeps/
 ├── WPILibNewCommands.json
-├── Phoenix5-frc2025-latest.json   CTRE library for the Victor SPX
-└── Phoenix6-frc2025-latest.json   Required by Phoenix 5 in 2025
+├── Phoenix5-frc2026-latest.json   CTRE library for the Victor SPX
+└── Phoenix6-frc2026-latest.json   Required by Phoenix 5
 ```
 
 ## Wiring
@@ -49,8 +49,8 @@ empty placeholders: add code to the matching `case` in `autonomousPeriodic()`.
 
 ## Building and deploying
 
-Open the folder in **WPILib VS Code 2025**, set your team number with
-*WPILib: Set Team Number*, then *WPILib: Deploy Robot Code*. The roboRIO needs the 2025 image
-and the driver station needs the 2025 FRC Game Tools.
+Open the folder in **WPILib VS Code 2026**, set your team number with
+*WPILib: Set Team Number*, then *WPILib: Deploy Robot Code*. The roboRIO needs the 2026 image
+and the driver station needs the 2026 FRC Game Tools.
 
-Earlier versions of this project (command-based, PWM motors, 2022) are in the git history.
+Earlier versions of this project (command-based PWM 2022, single-file 2025) are in the git history.
